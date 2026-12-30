@@ -268,7 +268,7 @@ export function createRunLocalSandboxTool(
   return {
     name: 'run_local_sandbox',
     description: isHarmony()
-      ? '在用户手机本地 Harmony busybox 沙盒中执行 Shell 命令（ls/cat/grep/sh 等 applet，无 Python/Node/Git），工作区为 /workspace。适用于本地文件查看与简单脚本。'
+      ? '在用户手机本地 Harmony 沙盒中执行 Shell 命令（busybox applet + git 本地子集 + python3 嵌入式 CPython 3.12，支持 -c/脚本文件/heredoc，无 ssl/pip；无 Node），工作区为 /workspace。'
       : '在用户手机本地 Android Mini-Linux 沙盒（Python 3.12 / Node 22 / Git）中执行命令并返回输出。适用于本地跑脚本、计算、代码验证等任务。',
     parameters: {
       type: 'object',
@@ -385,7 +385,7 @@ export function createHarmonyJsSandboxTool(): AgentTool<Record<string, unknown>>
   return {
     name: 'js_sandbox_exec',
     description:
-      '在手机本地 Harmony Hermes 受限 JS 沙盒中执行 JavaScript 代码，可用 console.log / print 输出，并可用 fs.readFile / fs.writeFile / fs.listDir 读写 /workspace 私有工作区。无 Python / Git；Shell 命令请用 linux_exec / run_local_sandbox（本地 busybox）。',
+      '在手机本地 Harmony Hermes 受限 JS 沙盒中执行 JavaScript 代码，可用 console.log / print 输出，并可用 fs.readFile / fs.writeFile / fs.listDir 读写 /workspace 私有工作区。Python/Git 请用 linux_exec 的 python3/git 命令；Shell 命令请用 linux_exec / run_local_sandbox（本地 busybox）。',
     parameters: {
       type: 'object',
       properties: {
@@ -466,7 +466,7 @@ export function createLinuxExecTool(): AgentTool<Record<string, unknown>> {
   return {
     name: 'linux_exec',
     description:
-      '在手机本地 Harmony busybox 沙盒中执行 Shell 命令（ls/cat/grep/sh 等 applet，无 Python/Node/Git），工作区为 /workspace，未配对电脑也能跑。',
+      '在手机本地 Harmony 沙盒中执行 Shell 命令（busybox + git 本地子集 + python3 嵌入式 CPython，-c/脚本/heredoc，无 ssl/pip；无 Node），工作区为 /workspace，未配对电脑也能跑。',
     parameters: {
       type: 'object',
       properties: {

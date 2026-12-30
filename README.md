@@ -79,3 +79,30 @@ Device: HUAWEI Pura 70 Pro, HarmonyOS 6.0.1 (API 21+), release HAP.
 未包含：libgit2 本地 git、CPython（均已备包、未真机验证，验证后另行补充；
 workbench/sandbox 中个别 git 路由代码为预留，未验部分请勿当作已验证功能）。
 不含签名材料、API Key、个人数据；完整工程构建需按上文接入 JarvisAI 鸿蒙工程。
+
+## Update 2026-12-31: libgit2 + CPython device-verified
+
+Bundle name is now `com.jarvisai.harmony` (was `com.jarvisai.app`;
+new bundle = new app on device, old data does not carry over, DevEco
+must re-generate signing profile for the new bundleName).
+
+Verified on HUAWEI Pura 70 Pro, release HAP:
+
+- `harmony-verified/git/` libgit2 1.9.8 local subset (dlopen
+  `libjarvis_git.so`, ~1.67 MB, no DT_NEEDED): workbench Changes tab
+  git init -> stage -> commit -> log all passed on device.
+  No network commands (clone/push unsupported, reported honestly).
+- `harmony-verified/python/` CPython 3.12.15 embedded
+  (`libjarvis_python.so` ~14.2 MB + stdlib zip ~2.6 MB): probe suite
+  version/print, json, hashlib, zlib, sqlite3 all exit=0 on device;
+  `ssl` fails as expected (no `_ssl`, no https, no pip, no ctypes).
+- Python wired into tools: `linux_exec`/workbench terminal route
+  `python3`/`python` (`-c`, script file, heredoc stdin, `--version`);
+  verified `python3 --version` and `python3 -c "print(1+1)"` -> 2.
+- Updated `sandbox/` (busybox sandbox routing git+python, bridge,
+  tool descriptions) and `workbench/LocalWorkbenchScreen.tsx`
+  (Git section in Changes tab) to the device-verified versions.
+
+Binaries (`.so`, stdlib zip) are not in this repo; build them per the
+bridge sources and place under HAP `libs/arm64-v8a/`.
+No signing material, API keys or personal data included.

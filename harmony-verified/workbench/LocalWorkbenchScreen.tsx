@@ -588,7 +588,7 @@ export function LocalWorkbenchScreen() {
     <Screen
       onBack={() => router.back()}
       scroll
-      subtitle="本地项目 / 文件 / 编辑 / 终端（busybox + 本地 git，无 python/node）"
+      subtitle="本地项目 / 文件 / 编辑 / 终端（busybox + 本地 git + python3，无 node）"
       title="本地工作台"
     >
       {status && !status.supported ? (

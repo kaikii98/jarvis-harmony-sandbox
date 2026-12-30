@@ -78,3 +78,29 @@ JarvisAI 本地 Linux 沙盒的鸿蒙（OpenHarmony / HarmonyOS NEXT）移植，
 未包含：libgit2 本地 git、CPython（均已备包、未真机验证，验证后另行补充；
 workbench/sandbox 中个别 git 路由代码为预留，未验部分请勿当作已验证功能）。
 不含签名材料、API Key、个人数据；完整工程构建需按上文接入 JarvisAI 鸿蒙工程。
+
+## 2026-12-31 更新：libgit2 + CPython 真机验证通过
+
+包名已改为 `com.jarvisai.harmony`（原 `com.jarvisai.app`；
+新包名装机是新 App、旧数据不带过去，DevEco 需按新包名重新
+自动签名生成 profile）。
+
+HUAWEI Pura 70 Pro、release HAP 真机验证：
+
+- `harmony-verified/git/` libgit2 1.9.8 本地子集（dlopen
+  `libjarvis_git.so`，约 1.67 MB，无 DT_NEEDED）：工作台变更页
+  git init → 暂存 → 提交 → 日志真机全通。
+  无网络命令（clone/push 不支持，如实报错）。
+- `harmony-verified/python/` CPython 3.12.15 内嵌
+  （`libjarvis_python.so` 约 14.2 MB + 标准库 zip 约 2.6 MB）：
+  验证套件 version/print、json、hashlib、zlib、sqlite3 真机
+  均 exit=0；`ssl` 预期失败（无 `_ssl`、无 https、无 pip、无 ctypes）。
+- Python 已接进工具：`linux_exec`/工作台终端路由
+  `python3`/`python`（`-c`、脚本文件、heredoc stdin、`--version`）；
+  真机验 `python3 --version` 与 `python3 -c "print(1+1)"` 输出 2。
+- `sandbox/`（沙盒路由 git+python、桥、工具描述）与
+  `workbench/LocalWorkbenchScreen.tsx`（变更页 Git 区）已更新为
+  真机验证版。
+
+二进制（`.so`、标准库 zip）不在本仓；按桥源码自行构建后放
+HAP `libs/arm64-v8a/`。不含签名材料、API Key、个人数据。

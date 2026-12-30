@@ -5,6 +5,7 @@ import {
   resolveHarmonySandboxRelPath,
 } from './harmonyJsSandbox';
 import { execHarmonyGitCommand, isGitCommand } from './harmonyGit';
+import { execHarmonyPythonCommand, isPythonCommand } from './harmonyPython';
 import type { SandboxExecResult } from './sandboxBridge';
 
 /**
@@ -14,7 +15,8 @@ import type { SandboxExecResult } from './sandboxBridge';
  *
  * 边界（如实）：
  * - busybox applet（ls/cat/grep/sh 等）+ git 本地子集（libgit2，
- *   见 harmonyGit）；无 Python/Node；
+ *   见 harmonyGit）+ Python 3.12 嵌入式（libjarvis_python，无 ssl/pip，
+ *   见 harmonyPython）；无 Node；
  * - 命令在 App 进程内跑，崩溃可能带崩 App，超时后 worker 线程无法
  *   安全杀掉（原生侧 g_busy 会拒绝后续调用直到它自己结束，exit -4）；
  * - cwd 与命令里的 /workspace 前缀映射到工作区真实路径；cwd 本身
@@ -168,6 +170,15 @@ export async function execHarmonyBusybox(
   if (isGitCommand(trimmed)) {
     const gitResult = await execHarmonyGitCommand(trimmed, safeCwd);
     if (gitResult) return gitResult;
+  }
+  // python3/python 走嵌入式 CPython（-c/脚本/heredoc）。
+  if (isPythonCommand(trimmed)) {
+    const pyResult = await execHarmonyPythonCommand(
+      trimmed,
+      safeCwd,
+      options.timeoutMs,
+    );
+    if (pyResult) return pyResult;
   }
 
   const root = getWorkspaceRoot();

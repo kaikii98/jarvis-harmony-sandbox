@@ -269,12 +269,12 @@ export async function getSandboxStatus(): Promise<SandboxStatus> {
 export async function getPluginStatus(): Promise<PluginStatus> {
   if (isHarmony()) {
     // 与 getSandboxStatus 鸿蒙分支一致：本地 busybox+JS 沙盒即「插件」，
-    // git 为 libgit2 本地子集，无 Python/Node，不要再报未安装。
+    // git 为 libgit2 本地子集，Python 为嵌入式 CPython 3.12（无 ssl/pip），无 Node，不要再报未安装。
     return {
       installed: true,
       bound: true,
       rootfsReady: true,
-      pythonVersion: null,
+      pythonVersion: '3.12.15 (embedded, no ssl/pip)',
       nodeVersion: null,
       gitVersion: 'libgit2 (local subset)',
       pluginVersion: '1.0.0',
