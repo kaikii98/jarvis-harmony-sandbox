@@ -1,5 +1,7 @@
 # JarvisAI HarmonyOS Linux Sandbox (busybox dlopen)
 
+English | [简体中文](README.zh-CN.md)
+
 HarmonyOS (OpenHarmony/HarmonyOS NEXT) port of the JarvisAI local Linux
 sandbox, contributed back to the community.
 
